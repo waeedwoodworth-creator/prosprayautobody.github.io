@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Spray Autobody - Professional Vehicle Repair Services</title>
+    <style>
+        :root {
+            --primary: #e53935;
+            --secondary: #333333;
+            --accent: #f5f5f5;
+            --text: #212121;
+            --white: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1628888016967-17b810d1535e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #c62828;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 5px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+        }
+        
+        .social-links {
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: var(--primary);
+            margin-right: 15px;
+            text-decoration: none;
+        }
+        
+        footer {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .admin-login {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .about-features {
+            margin-top: 30px;
+        }
+        
+        .feature-item {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .feature-item:before {
+            content: "✓";
+            color: var(--primary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">PRO <span>SPRAY</span> AUTOBODY</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Professional Auto Body Repair Services</h1>
+            <p>High-quality vehicle repairs with exceptional customer service in Lenasia</p>
+            <a href="#contact" class="btn">Get Free Quote</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Pro Spray Autobody</h2>
+                <p>Your trusted auto repair partner in Lenasia</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Commitment to Excellence</h3>
+                    <p>Pro-Spray Auto Body is a vibrant auto repair centre located in Lenasia, dedicated to delivering high-quality vehicle repairs alongside exceptional customer service. Our commitment to excellence ensures that every client receives the best care for their automotive needs.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">2500m² covered workshop facility</div>
+                        <div class="feature-item">Water-based paint systems</div>
+                        <div class="feature-item">Professional spray booths and equipment</div>
+                        <div class="feature-item">Experienced and approachable staff</div>
+                        <div class="feature-item">Compliant with leading manufacturer standards</div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>To grow our business into a trusted repairer based on mutually beneficial relationships and the highest standard of customer service. We endeavour to provide repairs of the highest quality.</p>
+                    
+                    <h3 style="margin-top: 30px;">Why Choose Us?</h3>
+                    <p>We take great pride in our ability to adapt to the evolving demands of the industry. Our investment in high-quality tools and continuous equipment upgrades ensures we meet manufacturing standards and deliver superior results for every vehicle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background: var(--accent);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive auto body repair solutions for all vehicle types</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">⚒️</div>
+                    <h3>Panel Beating</h3>
+                    <p>Professional panel beating services in our 2500m² workshop with high-quality workmanship and structural accident repairs.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Spray Painting</h3>
+                    <p>Water-based paint system compliant with Toyota, Hyundai, VW, Audi, Volvo, and Saima standards. Comprehensive recoating for any brand.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Auto Body Polishing</h3>
+                    <p>Full auto body polishing to excellent standards using our experienced staff and fully fitted facilities for that showroom finish.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Paintwork Touch-Ups</h3>
+                    <p>Precise touch-ups for dents and panel damage using our combination downdraught spray booth and drying ovens.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Work Gallery</h2>
+                <p>See the transformation we deliver for our customers</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1629133368301-0ffab869dfd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Vehicle Repair">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1622297845775-8c2f01887f8d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Spray Painting">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1621967298376-9cb6e8b29c3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Auto Body Work">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1621972750741-8c63132a4a9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Finished Vehicle">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: var(--accent);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch for professional auto body repair services</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Visit Our Workshop</h3>
+                    <p><strong>Address:</strong> 128 Bangalore Drive, Lenasia Ext 11, 1827</p>
+                    <p><strong>Phone:</strong> 081 492 6371</p>
+                    <p><strong>Alternate:</strong> 062 164 7206</p>
+                    <p><strong>Workshop:</strong> 064 392 9094</p>
+                    <p><strong>Facility:</strong> 2500m² covered workshop for light passenger and commercial vehicles</p>
+                    
+                    <div class="social-links">
+                        <h3>Follow Us on Social Media</h3>
+                        <a href="#">prospray_autobody</a><br>
+                        <a href="#">prospray__autobody</a>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3>Our Facilities & Standards</h3>
+                    <p>• 2500m² Covered Workshop Space</p>
+                    <p>• Water-Based Paint System (Manufacturer Compliant)</p>
+                    <p>• Professional Spray Booths</p>
+                    <p>• Drying Ovens</p>
+                    <p>• High-Quality Welding Equipment</p>
+                    <p>• Advanced Pneumatic Tools</p>
+                    <p>• Light Passenger & Commercial Vehicles</p>
+                    <p>• Major & Minor Structural Repairs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Pro-Spray Autobody (PTY) LTD. All rights reserved. | Registration: 2022/643070/07</p>
+            <p>Professional Auto Body Repair Services in Lenasia | B-BBEE Level 1 Contributor</p>
+        </div>
+    </footer>
+
+    <a href="admin-login.html" class="admin-login">Admin</a>
+
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
